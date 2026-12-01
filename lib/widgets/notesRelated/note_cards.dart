@@ -149,14 +149,22 @@ class NoteCard extends ConsumerWidget {
                     color: const Color.fromARGB(90, 255, 255, 255),
                   ),
                 ),
-                const Expanded(child: SizedBox()),
-                SizedBox(
-                  width: 85,
+                if (nota.hasPendingWrites) ...[
+                  const SizedBox(width: 6),
+                  const Icon(
+                    Icons.cloud_upload_outlined,
+                    size: 16,
+                    color: Color.fromARGB(255, 216, 182, 57),
+                    semanticLabel: 'Pending sync',
+                  ),
+                ],
+                const SizedBox(width: 8),
+                Expanded(
                   child: Text(
                     nota.folderId,
                     textAlign: TextAlign.end,
                     overflow: TextOverflow.ellipsis,
-                    softWrap: true,
+                    maxLines: 1,
                     style: GoogleFonts.roboto(
                       fontSize: 12,
                       color: const Color.fromARGB(90, 255, 255, 255),

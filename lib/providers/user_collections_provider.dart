@@ -32,8 +32,7 @@ Stream<List<T>> _watch<T>(
     // presa no indicador de progresso
     return Stream.value(<T>[]);
   }
-  return query(
-    ref.watch(firebaseFirestoreProvider),
-    uid,
-  ).snapshots().map((consulta) => consulta.docs.map(convert).toList());
+  return query(ref.watch(firebaseFirestoreProvider), uid)
+      .snapshots(includeMetadataChanges: true)
+      .map((consulta) => consulta.docs.map(convert).toList());
 }

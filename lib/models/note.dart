@@ -8,6 +8,7 @@ class Note {
     required this.searchableDocument,
     required this.folderId,
     required this.date,
+    this.hasPendingWrites = false,
   });
 
   /// O titulo de uma nota gravada sem titulo.
@@ -42,6 +43,7 @@ class Note {
       searchableDocument: dados['searchableDocument'] as String? ?? '',
       folderId: dados['folderId'] as String? ?? 'All',
       date: (dados['date'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      hasPendingWrites: doc.metadata.hasPendingWrites,
     );
   }
 
@@ -51,6 +53,10 @@ class Note {
   final String searchableDocument;
   final String folderId;
   final DateTime date;
+
+  /// Indica que a nota ainda tem escrita local aguardando confirmacao do
+  /// servidor. Vem dos metadados do snapshot e nao e gravada no documento.
+  final bool hasPendingWrites;
 
   Map<String, dynamic> toFirestore() {
     return {

@@ -7,6 +7,8 @@ import 'package:notat/providers/auth_provider.dart';
 import 'package:notat/providers/folders_provider.dart';
 import 'package:notat/providers/note_provider.dart';
 
+import '../resources/firestore_com_metadados.dart';
+
 void main() {
   late FakeFirebaseFirestore db;
 
@@ -174,6 +176,108 @@ void main() {
       final pastas = await ler<List<String>>(container, folderProvider);
 
       expect(pastas, ['Minha']);
+    });
+  });
+
+  group('metadados de envio', () {
+    DocumentoComMetadados docNota({
+      required String id,
+      required String titulo,
+      required bool hasPendingWrites,
+      String pasta = 'All',
+    }) {
+      return DocumentoComMetadados(
+        id: id,
+        hasPendingWrites: hasPendingWrites,
+        dados: {
+          'uid': id,
+          'title': titulo,
+          'document': '[{"insert":"conteudo\\n"}]',
+          'searchableDocument': 'conteudo',
+          'folderId': pasta,
+          'date': Timestamp.fromDate(DateTime(2026, 12, 1)),
+        },
+      );
+    }
+
+    test('notesProvider acompanha includeMetadataChanges e atualiza hasPendingWrites quando o servidor confirma', () async {
+      final firestore = FirestoreComMetadados();
+      addTearDown(firestore.fechar);
+
+      final container = ProviderContainer(
+        overrides: [
+          firebaseFirestoreProvider.overrideWithValue(firestore),
+          currentUidProvider.overrideWithValue('u1'),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      final emissoes = <List<Note>>[];
+      container.listen(notesProvider, (_, proximo) {
+        proximo.whenData(emissoes.add);
+      });
+
+      expect(firestore.ultimoIncludeMetadataChanges, isTrue);
+
+      firestore.emitir([
+        docNota(id: 'n1', titulo: 'Offline', hasPendingWrites: true),
+      ]);
+      await Future<void>.delayed(Duration.zero);
+
+      expect(emissoes, hasLength(1));
+      expect(emissoes.last.single.hasPendingWrites, isTrue);
+
+      firestore.emitir([
+        docNota(id: 'n1', titulo: 'Offline', hasPendingWrites: false),
+      ], apenasMetadados: true);
+      await Future<void>.delayed(Duration.zero);
+
+      expect(emissoes, hasLength(2));
+      expect(emissoes.last.single.hasPendingWrites, isFalse);
+    });
+
+    test('notesInFolderProvider tambem atualiza hasPendingWrites quando o servidor confirma', () async {
+      final firestore = FirestoreComMetadados();
+      addTearDown(firestore.fechar);
+
+      final container = ProviderContainer(
+        overrides: [
+          firebaseFirestoreProvider.overrideWithValue(firestore),
+          currentUidProvider.overrideWithValue('u1'),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      final emissoes = <List<Note>>[];
+      container.listen(notesInFolderProvider('Trabalho'), (_, proximo) {
+        proximo.whenData(emissoes.add);
+      });
+
+      expect(firestore.ultimoIncludeMetadataChanges, isTrue);
+
+      firestore.emitir([
+        docNota(
+          id: 'n1',
+          titulo: 'Na pasta',
+          pasta: 'Trabalho',
+          hasPendingWrites: true,
+        ),
+      ]);
+      await Future<void>.delayed(Duration.zero);
+
+      expect(emissoes.last.single.hasPendingWrites, isTrue);
+
+      firestore.emitir([
+        docNota(
+          id: 'n1',
+          titulo: 'Na pasta',
+          pasta: 'Trabalho',
+          hasPendingWrites: false,
+        ),
+      ], apenasMetadados: true);
+      await Future<void>.delayed(Duration.zero);
+
+      expect(emissoes.last.single.hasPendingWrites, isFalse);
     });
   });
 }
