@@ -300,7 +300,7 @@ Os comandos para rodar os testes localmente estão em [Desenvolvimento](#desenvo
 
 ## Entrega N3
 
-Vídeo da demonstração: _a preencher._
+Vídeo da demonstração: [assistir no OneDrive](https://catolicasc-my.sharepoint.com/:v:/g/personal/vinicius06_oliveira_catolicasc_edu_br/IQCICJFd-bQnTJ38WvPPmhZjAThk7y3AQLlcWGjfhbVcb0M?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=4hbIQQ)
 
 ### User Story
 
@@ -356,9 +356,9 @@ O MVP:
 | ---------------------------------------------------------------------- | ----------- | ------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | Nota salva sem internet entra na lista na hora e sobe num documento só | US03, 1 e 2 | Must   | É o centro do pedido. A gravação já funciona e tem teste                                                    | Pronto, [#48](https://github.com/notat-scrum/notat/issues/48) |
 | Edição repetida sem internet guarda só a última versão                 | US03, 4     | Must   | Sem isso a nota chega ao outro aparelho incompleta                                                          | Pronto, [#48](https://github.com/notat-scrum/notat/issues/48) |
-| O card mostra se a nota foi enviada ou aguarda envio                   | US03, 1 e 2 | Must   | Responde às duas queixas: a pessoa sabe por que a nota ainda não está no outro aparelho e não escreve outra | [#63](https://github.com/notat-scrum/notat/issues/63)         |
-| Dois toques no Save deixam uma nota só, com teste                      | US03, 3     | Should | Já funciona; falta o teste que prova                                                                        | [#62](https://github.com/notat-scrum/notat/issues/62)         |
-| A falha do Firebase vira uma mensagem que a pessoa entende             | US03, 5     | Should | O aviso de falha já existe desde a #48, mas mostra o texto técnico do Firestore                             | [#64](https://github.com/notat-scrum/notat/issues/64)         |
+| O card mostra se a nota foi enviada ou aguarda envio                   | US03, 1 e 2 | Must   | Responde às duas queixas: a pessoa sabe por que a nota ainda não está no outro aparelho e não escreve outra | Pronto, [#63](https://github.com/notat-scrum/notat/issues/63) |
+| Dois toques no Save deixam uma nota só, com teste                      | US03, 3     | Should | Já funciona; falta o teste que prova                                                                        | Pronto, [#62](https://github.com/notat-scrum/notat/issues/62) |
+| A falha do Firebase vira uma mensagem que a pessoa entende             | US03, 5     | Should | O aviso de falha já existe desde a #48, mas mostra o texto técnico do Firestore                             | Pronto, [#64](https://github.com/notat-scrum/notat/issues/64) |
 
 O que fica para depois:
 
@@ -384,17 +384,18 @@ completa, no outro aparelho da mesma conta.
 
 #### Backlog
 
-Estimativas em pontos de Planning Poker, na sequência de Fibonacci. As issues estão no
+Pontos na sequência de Fibonacci. A #63, item central da história, foi estimada em Planning Poker
+com o time (print em [Prints](#prints)). As demais foram estimadas pelo PO. As issues estão no
 [Marco 5: Sprint 3](https://github.com/notat-scrum/notat/milestone/5). É a última sprint, então cada
 dev ficou com uma issue só, e os itens pequenos entraram junto de uma maior. Nenhuma issue depende de
 outra: a #62 e a #63 mexem no mesmo arquivo, mas em trechos diferentes.
 
-| Issue                                                 | Item                                                            | Origem                          | Pontos | MoSCoW | Justificativa                                                                                        | Responsável                |
-| ----------------------------------------------------- | --------------------------------------------------------------- | ------------------------------- | ------ | ------ | ---------------------------------------------------------------------------------------------------- | -------------------------- |
-| [#62](https://github.com/notat-scrum/notat/issues/62) | Provar o Save único e corrigir o erro ao segurar o card da nota | US03, critério 3; bug           | 3      | Should | O Save único já funciona e falta o teste. O erro do card aparece toda vez que alguém segura uma nota | Vinícius Bonatti Benner    |
-| [#63](https://github.com/notat-scrum/notat/issues/63) | Mostrar no card se a nota já foi enviada                        | US03, critérios 1 e 2           | 5      | Must   | É o que resolve o pedido da cliente                                                                  | Eduardo Hoeft              |
-| [#64](https://github.com/notat-scrum/notat/issues/64) | Aplicar o padrão Adapter nas mensagens de erro do Firebase      | item de reuso; US03, critério 5 | 5      | Must   | É o item de reuso da entrega, e o erro do Firestore hoje chega cru ao usuário                        | Vinícius Leitempergher     |
-| [#65](https://github.com/notat-scrum/notat/issues/65) | Preencher a seção da entrega N3 no README                       | entrega                         | 3      | Must   | O README é o documento avaliado                                                                      | Vinícius Bueno de Oliveira |
+| Issue                                                 | Item                                                            | Origem                          | Pontos | MoSCoW | Justificativa                                                                                        | Responsável                | Estado                                                      |
+| ----------------------------------------------------- | --------------------------------------------------------------- | ------------------------------- | ------ | ------ | ---------------------------------------------------------------------------------------------------- | -------------------------- | ----------------------------------------------------------- |
+| [#62](https://github.com/notat-scrum/notat/issues/62) | Provar o Save único e corrigir o erro ao segurar o card da nota | US03, critério 3; bug           | 3      | Should | O Save único já funciona e falta o teste. O erro do card aparece toda vez que alguém segura uma nota | Vinícius Bonatti Benner    | Pronto, [#68](https://github.com/notat-scrum/notat/pull/68) |
+| [#63](https://github.com/notat-scrum/notat/issues/63) | Mostrar no card se a nota já foi enviada                        | US03, critérios 1 e 2           | 5      | Must   | É o que resolve o pedido da cliente                                                                  | Eduardo Hoeft              | Pronto, [#69](https://github.com/notat-scrum/notat/pull/69) |
+| [#64](https://github.com/notat-scrum/notat/issues/64) | Aplicar o padrão Adapter nas mensagens de erro do Firebase      | item de reuso; US03, critério 5 | 5      | Must   | É o item de reuso da entrega, e o erro do Firestore hoje chega cru ao usuário                        | Vinícius Leitempergher     | Pronto, [#67](https://github.com/notat-scrum/notat/pull/67) |
+| [#65](https://github.com/notat-scrum/notat/issues/65) | Preencher a seção da entrega N3 no README                       | entrega                         | 3      | Must   | O README é o documento avaliado                                                                      | Vinícius Bueno de Oliveira | Pronto, [#70](https://github.com/notat-scrum/notat/pull/70) |
 
 A Sprint 3 compromete 16 pontos.
 
@@ -433,18 +434,79 @@ Firebase Auth e do Firestore chegam ao app em formatos diferentes. Cada origem g
 converte o erro do SDK para a mensagem que o app mostra. O teste de regressão são os três testes de
 `test/utils/auth_errors_test.dart`, que passam antes e depois da mudança.
 
-Onde foi aplicado e o teste que protege: _a preencher depois do merge._
+Onde foi aplicado: a interface `MensagemDeErro` (`lib/utils/mensagem_de_erro.dart`) é o que o app usa
+para mostrar um erro, sem saber de onde ele veio. Os adapters `ErroDoAuthAdapter`
+(`lib/utils/auth_errors.dart`) e `ErroDoFirestoreAdapter` (`lib/utils/firestore_errors.dart`) recebem
+o erro de cada SDK e o apresentam por ela. Eles foram ligados em `lib/resources/auth_methods.dart`,
+`lib/resources/firestore_methods.dart` e `lib/resources/firstore_folder_methods.dart`, entregues pelo
+[#67](https://github.com/notat-scrum/notat/pull/67).
+
+O teste que protege: a regressão em `test/utils/auth_errors_test.dart`, sem alteração, mais
+`test/utils/firestore_errors_test.dart`, `test/utils/mensagem_de_erro_test.dart`,
+`test/resources/deletion_error_test.dart` e os testes de widget em `test/widgets/` da exclusão de
+nota, de pasta, do Clear All notes e da falha na gravação.
 
 ### Prints
 
-Votação do Planning Poker: _a preencher._
+Votação do Planning Poker da #63, com as cartas reveladas ao mesmo tempo: Vinícius Bonatti Benner 3,
+Vinícius Leitempergher 5, Vinicius Pedroso Schoeffel 5 e Eduardo Hoeft 8. O time conversou sobre a
+diferença e ficou com 5 pontos. O PO organizou a sala e não votou.
 
-Resultado do `flutter test`: _a preencher._
+![Votação do Planning Poker da #63](docs/entrega-n3/planning-poker-63.png)
+
+Resultado do `fvm flutter test` na `master` de entrega, com 86 testes passando:
+
+![Resultado do flutter test](docs/entrega-n3/flutter-test.png)
+
+### Pull requests e CI
+
+Pipeline: [CI no GitHub Actions](https://github.com/notat-scrum/notat/actions/workflows/ci.yml), o
+mesmo da N2.
+
+| PR                                                  | O que entrega                                                       | Revisão                                                                                                                                                                                      |
+| --------------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [#67](https://github.com/notat-scrum/notat/pull/67) | Aplica o padrão Adapter nas mensagens de erro do Firebase (#64)     | Vinícius Bueno de Oliveira, aprovado. A revisão rodou cada um dos cinco commits e aceitou a correção do aviso da exclusão de nota, sem a qual a mensagem do Adapter não aparecia no aparelho |
+| [#68](https://github.com/notat-scrum/notat/pull/68) | Prova o Save único e corrige o erro ao segurar o card da nota (#62) | Vinícius Bueno de Oliveira, aprovado. A revisão conferiu que os testes do menu falham com o card antigo e que o teste do Save falha sem o `Navigator.pop`                                    |
+| [#69](https://github.com/notat-scrum/notat/pull/69) | Mostra no card quando a nota ainda aguarda envio (#63)              | Vinícius Bueno de Oliveira, aprovado. A validação no emulador com modo avião ficou registrada no vídeo da entrega                                                                            |
+| [#70](https://github.com/notat-scrum/notat/pull/70) | Preenche a seção da entrega N3 no README (#65)                      | Sem revisão. Mergeado pelo Product Owner no dia da entrega                                                                                                                                   |
+
+### Estado do código na entrega
+
+| Verificação                         | Resultado                         |
+| ----------------------------------- | --------------------------------- |
+| `fvm dart format .`                 | sem alterações                    |
+| `fvm flutter analyze --fatal-infos` | sem problemas                     |
+| `fvm dart analyze`                  | sem problemas                     |
+| `fvm flutter test`                  | 86 testes passando                |
+| CI no GitHub Actions                | verde em todos os PRs da Sprint 3 |
 
 ### Resultado
 
-_A preencher na entrega:_ se o Sprint Goal foi atingido, o que ficou de fora e por quê, e o link do
-vídeo.
+O Sprint Goal foi atingido. No vídeo, a nota escrita sem internet aparece na hora com o ícone de envio
+pendente, e quando o aparelho volta a ter internet o ícone some e a nota aparece uma vez só, completa,
+no outro aparelho da mesma conta. As quatro issues do Marco 5 estão em Pronto.
+
+O vídeo mostra também os dois toques no Save, o menu do card, as mensagens do Adapter quando o
+servidor recusa gravar ou excluir, e o que vem da N1 e da N2 (busca, exclusão de pasta com as notas e
+exclusão da conta) funcionando: [assistir no OneDrive](https://catolicasc-my.sharepoint.com/:v:/g/personal/vinicius06_oliveira_catolicasc_edu_br/IQCICJFd-bQnTJ38WvPPmhZjAThk7y3AQLlcWGjfhbVcb0M?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=4hbIQQ).
+
+O que ficou de fora, e por quê:
+
+- **Os dois itens Won't do plano do release**, pelos motivos que estão lá: e-mail verificado nas
+  regras do Firestore e o ruleset da `master`.
+- **Planning Poker só da #63.** As outras três issues foram estimadas pelo PO.
+
+O que ainda não funciona:
+
+- A nota escrita sem internet só chega aos outros aparelhos quando o aparelho que a escreveu volta a
+  ter internet. O app mostra o envio pendente, mas a espera continua: nenhum aparelho tem como receber
+  uma nota que ainda não saiu do aparelho de origem.
+- Apagar a conta não confere se as notas foram apagadas. O `deleteAccount`
+  (`lib/resources/auth_methods.dart`) ignora o retorno do `deleteAllDocs`, então, se o servidor
+  recusar, a conta some e as notas ficam no Firestore.
+- A tela de pastas estoura o layout enquanto as pastas carregam: o `FolderMenu` mostra o
+  `LoadingScreen` dentro da lista horizontal do cabeçalho.
+- As regras do Firestore não têm teste automatizado.
 
 ## Pré-requisitos
 
